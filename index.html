@@ -1,1 +1,359 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Goto Isseiのポートフォリオサイトです。">
+  <title>Goto Issei | Portfolio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #222b27;
+      --muted: #77827b;
+      --paper: #f5f6f1;
+      --green: #dce9df;
+      --line: #dfe4dc;
+      --accent: #557d65;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 34px 7vw 64px;
+      background:
+        radial-gradient(ellipse at 12% 20%, rgba(222, 234, 223, .65), transparent 34%),
+        var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", "Noto Sans JP", sans-serif;
+    }
+
+    .top-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: fit-content;
+      margin: 0 auto;
+      padding: 10px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .76);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .top-label::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      content: "";
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(260px, .78fr) minmax(380px, 1.35fr);
+      align-items: center;
+      gap: clamp(28px, 6vw, 88px);
+      width: min(1060px, 100%);
+      min-height: calc(100vh - 140px);
+      margin: 22px auto 0;
+    }
+
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 490px;
+      padding: 30px;
+      border: 1px solid rgba(85, 125, 101, .13);
+      border-radius: 28px;
+      background: var(--green);
+      box-shadow: 0 24px 60px rgba(41, 64, 48, .08);
+      text-align: center;
+    }
+
+    .portrait {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      max-width: 245px;
+      aspect-ratio: 4 / 5;
+      margin: 0 auto 28px;
+      overflow: hidden;
+      border: 1px dashed rgba(69, 107, 82, .42);
+      border-radius: 19px;
+      background: rgba(255, 255, 255, .48);
+      color: var(--accent);
+    }
+
+    .portrait svg { width: 54px; height: 54px; }
+    .portrait span { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+
+    .school {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+
+    h1 { margin: 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: .04em; }
+
+    .cards { display: grid; gap: 22px; }
+
+    .content-card {
+      display: flex;
+      align-items: center;
+      min-height: 190px;
+      padding: clamp(24px, 4vw, 42px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 18px 48px rgba(36, 48, 39, .045);
+    }
+
+    .card-inner { display: flex; align-items: flex-start; gap: 22px; }
+
+    .number {
+      display: grid;
+      flex: 0 0 42px;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: #edf3ed;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h2 { margin: 1px 0 9px; font-size: 20px; }
+    .hint { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+
+    .below-fold {
+      display: grid;
+      gap: clamp(56px, 9vw, 104px);
+      width: min(1060px, 100%);
+      margin: 0 auto;
+      padding: 44px 0 24px;
+    }
+
+    .section-heading { margin: 0 0 22px; }
+    .section-kicker { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); }
+
+    .activity-box, .work-card {
+      padding: clamp(24px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 18px 48px rgba(36, 48, 39, .045);
+    }
+
+    .activity-list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+    .activity-item { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 18px; background: #f7f9f5; }
+
+    .activity-icon {
+      display: grid;
+      flex: 0 0 58px;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      overflow: hidden;
+      border: 1px dashed rgba(69, 107, 82, .38);
+      border-radius: 14px;
+      background: var(--green);
+      color: var(--accent);
+    }
+
+    .activity-icon svg { width: 27px; height: 27px; }
+    .activity-item strong { display: block; margin-bottom: 4px; font-size: 15px; }
+    .activity-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .work-card { text-align: center; }
+    .game-image {
+      display: grid;
+      place-items: center;
+      width: min(100%, 760px);
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 28px;
+      overflow: hidden;
+      border: 1px dashed rgba(69, 107, 82, .42);
+      border-radius: 22px;
+      background: linear-gradient(135deg, #e6eee6, #f3f4ec);
+      color: var(--accent);
+    }
+
+    .game-image svg { width: 64px; height: 64px; }
+    .game-image span { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; }
+    .game-title { margin: 0 0 8px; font-size: clamp(24px, 4vw, 34px); }
+    .game-meta { margin: 0; color: var(--muted); font-size: 13px; letter-spacing: .04em; }
+
+    .tool-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .tool-list li { padding: 8px 16px; border: 1px solid #dce8dd; border-radius: 999px; background: #f1f6f1; color: #496b54; font-size: 12px; font-weight: 700; }
+
+    .work-list { display: grid; gap: 96px; }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 26px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .project-link:hover { transform: translateY(-2px); background: var(--accent); }
+    .project-link:focus-visible { outline: 3px solid #9ab8a2; outline-offset: 4px; }
+
+    @media (max-width: 760px) {
+      body { padding: 22px 20px 40px; }
+      main { grid-template-columns: 1fr; min-height: auto; width: min(500px, 100%); margin-top: 38px; }
+      .profile-card { min-height: auto; padding: 26px; }
+      .portrait { max-width: 210px; }
+      .content-card { min-height: 155px; }
+      .below-fold { gap: 58px; padding-top: 60px; }
+      .activity-item { align-items: flex-start; }
+      .activity-icon { flex-basis: 48px; width: 48px; height: 48px; }
+      .game-image { border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-label">Portfolio · 2026</header>
+
+  <main>
+    <section class="profile-card" aria-label="プロフィール">
+      <div class="portrait" aria-label="プロフィール画像の差し替え位置">
+        <div>
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="8" y="12" width="48" height="40" rx="8" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="23" cy="26" r="5" stroke="currentColor" stroke-width="2.5" />
+            <path d="m12 46 14-13 9 8 6-6 11 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>画像を入れる場所</span>
+        </div>
+      </div>
+      <p class="school">学校名をここに入力</p>
+      <h1>名前をここに入力</h1>
+    </section>
+
+    <section class="cards" aria-label="ポートフォリオの内容">
+      <article class="content-card">
+        <div class="card-inner">
+          <span class="number">01</span>
+          <div>
+            <h2>About me</h2>
+            <p class="hint">自己紹介や、学んでいることをここに追加できます。</p>
+          </div>
+        </div>
+      </article>
+      <article class="content-card">
+        <div class="card-inner">
+          <span class="number">02</span>
+          <div>
+            <h2>自己PR</h2>
+            <p class="hint">自分の強みや大切にしていることをここに紹介できます。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <div class="below-fold">
+    <section aria-labelledby="activity-title">
+      <div class="section-heading">
+        <p class="section-kicker">Experience</p>
+        <h2 id="activity-title">外部活動履歴</h2>
+      </div>
+      <div class="activity-box">
+        <ul class="activity-list">
+          <li class="activity-item">
+            <div class="activity-icon" aria-label="活動画像の差し替え位置">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m6 23 7-7 5 5 3-3 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div><strong>活動名・イベント名</strong><p>参加した活動の内容や担当したことを書きます。</p></div>
+          </li>
+          <li class="activity-item">
+            <div class="activity-icon" aria-label="活動画像の差し替え位置">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4" y="6" width="24" height="20" rx="4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m6 23 7-7 5 5 3-3 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div><strong>活動名・イベント名</strong><p>活動時期や学んだことを簡潔に紹介できます。</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="works-title">
+      <div class="section-heading">
+        <p class="section-kicker">Selected work</p>
+        <h2 id="works-title">制作物紹介</h2>
+      </div>
+      <div class="work-list">
+      <article class="work-card">
+        <div class="game-image" aria-label="ゲーム画像の差し替え位置">
+          <div>
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="7" y="12" width="50" height="40" rx="8" stroke="currentColor" stroke-width="2.5"/><circle cx="23" cy="26" r="5" stroke="currentColor" stroke-width="2.5"/><path d="m11 46 14-13 9 8 6-6 13 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>ゲーム画面の画像を入れる場所</span>
+          </div>
+        </div>
+        <h3 class="game-title">ゲーム名をここに入力</h3>
+        <p class="game-meta">制作期間：20XX年X月〜X月　・　ジャンル：アクション</p>
+        <ul class="tool-list" aria-label="使用ツール">
+          <li>Unity</li>
+          <li>C#</li>
+          <li>使用ツールを追加</li>
+        </ul>
+        <a class="project-link" href="https://github.com/GOTO-ISSEI/GOTO-ISSEI.github.io" target="_blank" rel="noopener noreferrer">
+          GitHub Projectを見る <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+      <article class="work-card">
+        <div class="game-image" aria-label="ゲーム画像の差し替え位置">
+          <div>
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="7" y="12" width="50" height="40" rx="8" stroke="currentColor" stroke-width="2.5"/><circle cx="23" cy="26" r="5" stroke="currentColor" stroke-width="2.5"/><path d="m11 46 14-13 9 8 6-6 13 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>ゲーム画面の画像を入れる場所</span>
+          </div>
+        </div>
+        <h3 class="game-title">ゲーム名をここに入力</h3>
+        <p class="game-meta">制作期間：20XX年X月〜X月　・　ジャンル：ジャンルを入力</p>
+        <ul class="tool-list" aria-label="使用ツール">
+          <li>使用ツールを入力</li>
+          <li>使用ツールを追加</li>
+        </ul>
+        <a class="project-link" href="https://github.com/GOTO-ISSEI/GOTO-ISSEI.github.io" target="_blank" rel="noopener noreferrer">
+          GitHub Projectを見る <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+      <article class="work-card">
+        <div class="game-image" aria-label="ゲーム画像の差し替え位置">
+          <div>
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="7" y="12" width="50" height="40" rx="8" stroke="currentColor" stroke-width="2.5"/><circle cx="23" cy="26" r="5" stroke="currentColor" stroke-width="2.5"/><path d="m11 46 14-13 9 8 6-6 13 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>ゲーム画面の画像を入れる場所</span>
+          </div>
+        </div>
+        <h3 class="game-title">ゲーム名をここに入力</h3>
+        <p class="game-meta">制作期間：20XX年X月〜X月　・　ジャンル：ジャンルを入力</p>
+        <ul class="tool-list" aria-label="使用ツール">
+          <li>使用ツールを入力</li>
+          <li>使用ツールを追加</li>
+        </ul>
+        <a class="project-link" href="https://github.com/GOTO-ISSEI/GOTO-ISSEI.github.io" target="_blank" rel="noopener noreferrer">
+          GitHub Projectを見る <span aria-hidden="true">↗</span>
+        </a>
+      </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
